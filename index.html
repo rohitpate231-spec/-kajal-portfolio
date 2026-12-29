@@ -9,8 +9,6 @@
 
 <style>
 
-/* GENERAL SETTINGS */
-
 * {
     margin: 0;
     padding: 0;
@@ -36,11 +34,12 @@ nav {
     position: sticky;
     top: 0;
     z-index: 100;
+    box-shadow: 0 4px 15px #0002;
 }
 
 .logo {
     color: #20c6b0;
-    font-size: 23px;
+    font-size: 25px;
     font-weight: bold;
 }
 
@@ -54,16 +53,17 @@ nav a {
     color: white;
     text-decoration: none;
     font-size: 14px;
+    transition: .3s;
 }
 
 nav a:hover {
     color: #20c6b0;
 }
 
-/* HERO SECTION */
+/* HERO */
 
 .hero {
-    min-height: 480px;
+    min-height: 570px;
     background: linear-gradient(
         120deg,
         #101d32,
@@ -73,64 +73,69 @@ nav a:hover {
 
     display: flex;
     align-items: center;
-    padding: 70px 10%;
+    padding: 80px 9%;
     color: white;
 }
 
 .hero-content {
-    max-width: 700px;
+    max-width: 750px;
+    animation: fadeUp 1s ease;
 }
 
 .hero h3 {
     color: #20c6b0;
-    letter-spacing: 3px;
-    margin-bottom: 15px;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+    font-size: 17px;
 }
 
 .hero h1 {
-    font-size: 48px;
-    margin-bottom: 15px;
+    font-size: clamp(38px, 6vw, 65px);
+    line-height: 1.2;
+    margin-bottom: 22px;
 }
 
 .hero p {
     color: #d6e3ef;
-    font-size: 17px;
-    margin-bottom: 25px;
+    font-size: 18px;
+    margin-bottom: 30px;
 }
 
 .btn {
     display: inline-block;
     background: #20c6b0;
     color: #10243b;
-    padding: 12px 25px;
+    padding: 13px 25px;
     text-decoration: none;
-    border-radius: 7px;
+    border-radius: 8px;
     font-weight: bold;
-    margin-right: 10px;
+    margin: 5px 8px 5px 0;
+    transition: .3s;
 }
 
 .btn:hover {
     background: white;
+    transform: translateY(-4px);
 }
 
-/* COMMON SECTION */
+/* SECTION */
 
 section {
-    padding: 75px 9%;
+    padding: 80px 9%;
 }
 
 .section-title {
     text-align: center;
-    margin-bottom: 40px;
+    margin-bottom: 45px;
 }
 
 .section-title h2 {
     color: #142b48;
-    font-size: 32px;
+    font-size: 34px;
 }
 
 .line {
-    width: 65px;
+    width: 70px;
     height: 4px;
     background: #20c6b0;
     margin: 12px auto;
@@ -141,30 +146,33 @@ section {
 
 .about-box {
     background: white;
-    padding: 35px;
-    border-radius: 15px;
-    box-shadow: 0 5px 25px #142b4810;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px #142b4810;
+    transition: .3s;
+}
+
+.about-box:hover {
+    transform: translateY(-5px);
 }
 
 .about-box p {
     color: #586a7e;
-    font-size: 16px;
+    font-size: 17px;
 }
-
-/* PERSONAL DETAILS */
 
 .details {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 15px;
-    margin-top: 25px;
+    gap: 18px;
+    margin-top: 30px;
 }
 
 .detail {
     background: #f0f6fa;
-    padding: 15px;
+    padding: 17px;
+    border-radius: 8px;
     border-left: 4px solid #20c6b0;
-    border-radius: 6px;
 }
 
 .detail strong {
@@ -177,42 +185,89 @@ section {
     background: #eaf0f6;
 }
 
-table {
-    width: 100%;
-    border-collapse: collapse;
+.education-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.edu-card {
     background: white;
-    border-radius: 10px;
-    overflow: hidden;
+    padding: 30px;
+    border-radius: 14px;
+    border-bottom: 5px solid #20c6b0;
+    box-shadow: 0 8px 25px #142b4810;
+    transition: .3s;
 }
 
-th {
-    background: #142b48;
-    color: white;
-    padding: 16px;
+.edu-card:hover {
+    transform: translateY(-8px);
 }
 
-td {
-    padding: 15px;
-    text-align: center;
-    border-bottom: 1px solid #e2e8f0;
+.edu-card h3 {
+    color: #142b48;
+    margin-bottom: 12px;
 }
 
-tr:hover {
-    background: #e9f8f6;
+.year {
+    display: inline-block;
+    background: #dff8f3;
+    color: #087f72;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-weight: bold;
+    margin-bottom: 12px;
 }
 
 /* EXPERIENCE */
 
 .experience-card {
     background: white;
-    padding: 30px;
-    border-radius: 12px;
-    border-left: 5px solid #20c6b0;
-    box-shadow: 0 5px 20px #142b4810;
+    padding: 35px;
+    border-radius: 14px;
+    border-left: 6px solid #20c6b0;
+    box-shadow: 0 8px 25px #142b4810;
+    transition: .3s;
+}
+
+.experience-card:hover {
+    transform: translateY(-5px);
 }
 
 .experience-card h3 {
     color: #142b48;
+    font-size: 22px;
+}
+
+/* QUALITIES */
+
+.qualities {
+    background: #eaf0f6;
+}
+
+.quality-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.quality {
+    background: white;
+    padding: 25px 15px;
+    text-align: center;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px #142b4810;
+    transition: .3s;
+}
+
+.quality:hover {
+    transform: translateY(-6px);
+    background: #e5faf5;
+}
+
+.quality h3 {
+    color: #087f83;
+    font-size: 18px;
 }
 
 /* LANGUAGES */
@@ -227,30 +282,50 @@ tr:hover {
 .language {
     background: #142b48;
     color: white;
-    padding: 15px 35px;
+    padding: 15px 40px;
     border-radius: 8px;
+    transition: .3s;
+}
+
+.language:hover {
+    background: #087f83;
+    transform: translateY(-4px);
 }
 
 /* CONTACT */
 
 .contact {
-    background: #142b48;
+    background: linear-gradient(
+        120deg,
+        #101d32,
+        #087f83
+    );
     color: white;
     text-align: center;
 }
 
 .contact h2 {
-    font-size: 32px;
+    font-size: 34px;
 }
 
 .contact p {
-    color: #c6d3e0;
+    color: #d6e3ef;
     margin: 15px 0;
 }
 
+.contact-box {
+    max-width: 500px;
+    margin: 30px auto 0;
+    padding: 25px;
+    background: #ffffff12;
+    border: 1px solid #ffffff30;
+    border-radius: 12px;
+}
+
 .contact a {
-    color: #20c6b0;
+    color: #20e0c2;
     text-decoration: none;
+    font-weight: bold;
 }
 
 /* FOOTER */
@@ -258,9 +333,23 @@ tr:hover {
 footer {
     background: #0b1728;
     color: #b9c7d7;
-    padding: 20px;
+    padding: 25px;
     text-align: center;
     font-size: 14px;
+}
+
+/* ANIMATION */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 /* MOBILE RESPONSIVE */
@@ -268,13 +357,13 @@ footer {
 @media(max-width: 700px) {
 
     nav {
-        padding: 15px 5%;
         flex-direction: column;
-        gap: 12px;
+        gap: 15px;
+        padding: 16px 10px;
     }
 
     nav ul {
-        gap: 12px;
+        gap: 14px;
         flex-wrap: wrap;
         justify-content: center;
     }
@@ -284,32 +373,37 @@ footer {
     }
 
     .hero {
-        min-height: 400px;
-        padding: 55px 7%;
+        min-height: 480px;
+        padding: 60px 7%;
     }
 
     .hero h1 {
-        font-size: 35px;
+        font-size: 39px;
+    }
+
+    .hero p {
+        font-size: 16px;
     }
 
     section {
-        padding: 55px 6%;
+        padding: 60px 6%;
     }
 
-    .details {
+    .details,
+    .education-grid {
         grid-template-columns: 1fr;
     }
 
-    table {
-        font-size: 12px;
-    }
-
-    th, td {
-        padding: 10px 5px;
+    .quality-grid {
+        grid-template-columns: 1fr;
     }
 
     .about-box {
-        padding: 20px;
+        padding: 23px;
+    }
+
+    .btn {
+        margin: 5px 5px 5px 0;
     }
 }
 
@@ -406,7 +500,7 @@ footer {
             </div>
 
             <div class="detail">
-                <strong>Education:</strong> Intermediate
+                <strong>Qualification:</strong> Intermediate
             </div>
 
         </div>
@@ -430,30 +524,33 @@ footer {
 
     </div>
 
-    <table>
+    <div class="education-grid">
 
-        <tr>
-            <th>Qualification</th>
-            <th>Board</th>
-            <th>Year</th>
-            <th>Division</th>
-        </tr>
+        <div class="edu-card">
 
-        <tr>
-            <td>High School</td>
-            <td>U.P. Board</td>
-            <td>2020</td>
-            <td>First</td>
-        </tr>
+            <span class="year">2020</span>
 
-        <tr>
-            <td>Intermediate</td>
-            <td>U.P. Board</td>
-            <td>2022</td>
-            <td>First</td>
-        </tr>
+            <h3>High School</h3>
 
-    </table>
+            <p>Board: U.P. Board</p>
+
+            <p>Division: First</p>
+
+        </div>
+
+        <div class="edu-card">
+
+            <span class="year">2022</span>
+
+            <h3>Intermediate</h3>
+
+            <p>Board: U.P. Board</p>
+
+            <p>Division: First</p>
+
+        </div>
+
+    </div>
 
 </section>
 
@@ -477,6 +574,40 @@ footer {
         <h3>Hospital Experience</h3>
 
         <p>6 Months of Working Experience</p>
+
+    </div>
+
+</section>
+
+
+<!-- PROFESSIONAL QUALITIES -->
+
+<section class="qualities">
+
+    <div class="section-title">
+
+        <h2>Professional Qualities</h2>
+
+        <div class="line"></div>
+
+    </div>
+
+    <div class="quality-grid">
+
+        <div class="quality">
+            <h3>Hard Work</h3>
+            <p>Dedicated towards professional growth.</p>
+        </div>
+
+        <div class="quality">
+            <h3>Learning</h3>
+            <p>Believing in continuous improvement.</p>
+        </div>
+
+        <div class="quality">
+            <h3>Knowledge</h3>
+            <p>Using knowledge to grow professionally.</p>
+        </div>
 
     </div>
 
@@ -514,19 +645,21 @@ footer {
 
     <p>
         Thank you for visiting my personal portfolio.
-        Feel free to contact me.
     </p>
 
-    <p>
-        Email:
-        <a href="mailto:your-email@example.com">
-            your-email@example.com
-        </a>
-    </p>
+    <div class="contact-box">
 
-    <p>
-        Location: Pratapgarh, Uttar Pradesh, India
-    </p>
+        <p>For professional enquiries, please use:</p>
+
+        <p>
+            <a href="mailto:your-email@example.com">
+                your-email@example.com
+            </a>
+        </p>
+
+        <p>India</p>
+
+    </div>
 
 </section>
 
@@ -536,11 +669,10 @@ footer {
 <footer>
 
     <p>
-        © 2026 Kajal Patel.
-        All Rights Reserved.
+        © 2026 Kajal Patel. All Rights Reserved.
     </p>
 
-    <p>Designed with HTML and CSS.</p>
+    <p>Personal Portfolio Website</p>
 
 </footer>
 
