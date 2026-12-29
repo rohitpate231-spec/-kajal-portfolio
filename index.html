@@ -1,0 +1,548 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Kajal Patel | Personal Portfolio</title>
+
+<style>
+
+/* GENERAL SETTINGS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7fb;
+    color: #26364a;
+    line-height: 1.7;
+}
+
+/* NAVIGATION */
+
+nav {
+    background: #101d32;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    color: #20c6b0;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #20c6b0;
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 480px;
+    background: linear-gradient(
+        120deg,
+        #101d32,
+        #193b58,
+        #087f83
+    );
+
+    display: flex;
+    align-items: center;
+    padding: 70px 10%;
+    color: white;
+}
+
+.hero-content {
+    max-width: 700px;
+}
+
+.hero h3 {
+    color: #20c6b0;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    color: #d6e3ef;
+    font-size: 17px;
+    margin-bottom: 25px;
+}
+
+.btn {
+    display: inline-block;
+    background: #20c6b0;
+    color: #10243b;
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 7px;
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+.btn:hover {
+    background: white;
+}
+
+/* COMMON SECTION */
+
+section {
+    padding: 75px 9%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-title h2 {
+    color: #142b48;
+    font-size: 32px;
+}
+
+.line {
+    width: 65px;
+    height: 4px;
+    background: #20c6b0;
+    margin: 12px auto;
+    border-radius: 10px;
+}
+
+/* ABOUT */
+
+.about-box {
+    background: white;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px #142b4810;
+}
+
+.about-box p {
+    color: #586a7e;
+    font-size: 16px;
+}
+
+/* PERSONAL DETAILS */
+
+.details {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.detail {
+    background: #f0f6fa;
+    padding: 15px;
+    border-left: 4px solid #20c6b0;
+    border-radius: 6px;
+}
+
+.detail strong {
+    color: #142b48;
+}
+
+/* EDUCATION */
+
+.education {
+    background: #eaf0f6;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+th {
+    background: #142b48;
+    color: white;
+    padding: 16px;
+}
+
+td {
+    padding: 15px;
+    text-align: center;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+tr:hover {
+    background: #e9f8f6;
+}
+
+/* EXPERIENCE */
+
+.experience-card {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    border-left: 5px solid #20c6b0;
+    box-shadow: 0 5px 20px #142b4810;
+}
+
+.experience-card h3 {
+    color: #142b48;
+}
+
+/* LANGUAGES */
+
+.languages {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.language {
+    background: #142b48;
+    color: white;
+    padding: 15px 35px;
+    border-radius: 8px;
+}
+
+/* CONTACT */
+
+.contact {
+    background: #142b48;
+    color: white;
+    text-align: center;
+}
+
+.contact h2 {
+    font-size: 32px;
+}
+
+.contact p {
+    color: #c6d3e0;
+    margin: 15px 0;
+}
+
+.contact a {
+    color: #20c6b0;
+    text-decoration: none;
+}
+
+/* FOOTER */
+
+footer {
+    background: #0b1728;
+    color: #b9c7d7;
+    padding: 20px;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width: 700px) {
+
+    nav {
+        padding: 15px 5%;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    nav ul {
+        gap: 12px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .hero {
+        min-height: 400px;
+        padding: 55px 7%;
+    }
+
+    .hero h1 {
+        font-size: 35px;
+    }
+
+    section {
+        padding: 55px 6%;
+    }
+
+    .details {
+        grid-template-columns: 1fr;
+    }
+
+    table {
+        font-size: 12px;
+    }
+
+    th, td {
+        padding: 10px 5px;
+    }
+
+    .about-box {
+        padding: 20px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav>
+
+    <div class="logo">KAJAL.</div>
+
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+
+</nav>
+
+
+<!-- HOME -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <h3>WELCOME TO MY PORTFOLIO</h3>
+
+        <h1>Hello, I'm Kajal Patel.</h1>
+
+        <p>
+            A dedicated and hardworking individual
+            passionate about learning, personal growth
+            and building a successful professional career.
+        </p>
+
+        <a href="#about" class="btn">
+            Explore More
+        </a>
+
+        <a href="#contact" class="btn">
+            Contact Me
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT -->
+
+<section id="about">
+
+    <div class="section-title">
+
+        <h2>About Me</h2>
+
+        <div class="line"></div>
+
+        <p>Get to know more about me</p>
+
+    </div>
+
+    <div class="about-box">
+
+        <p>
+            My name is Kajal Patel. I am a motivated
+            and hardworking individual who believes
+            in continuous learning and professional growth.
+
+            My goal is to become successful in my
+            professional life and make a positive
+            impression through my skills, hard work
+            and knowledge.
+        </p>
+
+        <div class="details">
+
+            <div class="detail">
+                <strong>Name:</strong> Kajal Patel
+            </div>
+
+            <div class="detail">
+                <strong>Nationality:</strong> Indian
+            </div>
+
+            <div class="detail">
+                <strong>Languages:</strong> Hindi, English
+            </div>
+
+            <div class="detail">
+                <strong>Education:</strong> Intermediate
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- EDUCATION -->
+
+<section class="education" id="education">
+
+    <div class="section-title">
+
+        <h2>My Education</h2>
+
+        <div class="line"></div>
+
+        <p>My academic qualifications</p>
+
+    </div>
+
+    <table>
+
+        <tr>
+            <th>Qualification</th>
+            <th>Board</th>
+            <th>Year</th>
+            <th>Division</th>
+        </tr>
+
+        <tr>
+            <td>High School</td>
+            <td>U.P. Board</td>
+            <td>2020</td>
+            <td>First</td>
+        </tr>
+
+        <tr>
+            <td>Intermediate</td>
+            <td>U.P. Board</td>
+            <td>2022</td>
+            <td>First</td>
+        </tr>
+
+    </table>
+
+</section>
+
+
+<!-- EXPERIENCE -->
+
+<section id="experience">
+
+    <div class="section-title">
+
+        <h2>Work Experience</h2>
+
+        <div class="line"></div>
+
+        <p>My professional experience</p>
+
+    </div>
+
+    <div class="experience-card">
+
+        <h3>Hospital Experience</h3>
+
+        <p>6 Months of Working Experience</p>
+
+    </div>
+
+</section>
+
+
+<!-- LANGUAGES -->
+
+<section>
+
+    <div class="section-title">
+
+        <h2>Languages</h2>
+
+        <div class="line"></div>
+
+    </div>
+
+    <div class="languages">
+
+        <div class="language">Hindi</div>
+
+        <div class="language">English</div>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+
+    <h2>Get In Touch</h2>
+
+    <p>
+        Thank you for visiting my personal portfolio.
+        Feel free to contact me.
+    </p>
+
+    <p>
+        Email:
+        <a href="mailto:your-email@example.com">
+            your-email@example.com
+        </a>
+    </p>
+
+    <p>
+        Location: Pratapgarh, Uttar Pradesh, India
+    </p>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>
+        © 2026 Kajal Patel.
+        All Rights Reserved.
+    </p>
+
+    <p>Designed with HTML and CSS.</p>
+
+</footer>
+
+</body>
+</html>
