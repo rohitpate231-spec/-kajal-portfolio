@@ -4,407 +4,116 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Kajal Patel | Personal Portfolio</title>
+<title>Professional Portfolio</title>
 
 <style>
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    scroll-behavior: smooth;
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+ font-family:Arial,sans-serif;
 }
 
-body {
-    font-family: Arial, sans-serif;
-    background: #f4f7fb;
-    color: #26364a;
-    line-height: 1.7;
+body{
+ background:#0b1020;
+ color:white;
 }
 
-/* NAVIGATION */
-
-nav {
-    background: #101d32;
-    padding: 18px 7%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    box-shadow: 0 4px 15px #0002;
+header{
+ background:#111a30;
+ padding:20px;
+ text-align:center;
+ border-bottom:1px solid #263452;
 }
 
-.logo {
-    color: #20c6b0;
-    font-size: 25px;
-    font-weight: bold;
+header h1{
+ color:#55d6ff;
+ font-size:27px;
 }
 
-nav ul {
-    display: flex;
-    list-style: none;
-    gap: 25px;
+header p{
+ color:#aab7cf;
+ margin-top:8px;
 }
 
-nav a {
-    color: white;
-    text-decoration: none;
-    font-size: 14px;
-    transition: .3s;
+nav{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:12px;
+ padding:20px;
 }
 
-nav a:hover {
-    color: #20c6b0;
+nav button{
+ background:#192641;
+ color:white;
+ border:1px solid #34496e;
+ padding:12px 20px;
+ border-radius:9px;
+ cursor:pointer;
+ font-size:15px;
+ transition:.3s;
 }
 
-/* HERO */
-
-.hero {
-    min-height: 570px;
-    background: linear-gradient(
-        120deg,
-        #101d32,
-        #193b58,
-        #087f83
-    );
-
-    display: flex;
-    align-items: center;
-    padding: 80px 9%;
-    color: white;
+nav button:hover,
+nav button.active{
+ background:#087db5;
+ border-color:#55d6ff;
 }
 
-.hero-content {
-    max-width: 750px;
-    animation: fadeUp 1s ease;
+.container{
+ max-width:950px;
+ margin:25px auto;
+ padding:20px;
 }
 
-.hero h3 {
-    color: #20c6b0;
-    letter-spacing: 4px;
-    margin-bottom: 20px;
-    font-size: 17px;
+.page{
+ display:none;
+ background:#131f38;
+ border:1px solid #263c60;
+ border-radius:15px;
+ padding:30px;
+ min-height:300px;
 }
 
-.hero h1 {
-    font-size: clamp(38px, 6vw, 65px);
-    line-height: 1.2;
-    margin-bottom: 22px;
+.page.active{
+ display:block;
 }
 
-.hero p {
-    color: #d6e3ef;
-    font-size: 18px;
-    margin-bottom: 30px;
+.page h2{
+ color:#55d6ff;
+ margin-bottom:20px;
 }
 
-.btn {
-    display: inline-block;
-    background: #20c6b0;
-    color: #10243b;
-    padding: 13px 25px;
-    text-decoration: none;
-    border-radius: 8px;
-    font-weight: bold;
-    margin: 5px 8px 5px 0;
-    transition: .3s;
+.page p{
+ color:#c4cee0;
+ line-height:1.8;
 }
 
-.btn:hover {
-    background: white;
-    transform: translateY(-4px);
+input,textarea{
+ width:100%;
+ padding:13px;
+ margin:10px 0;
+ background:#0b1428;
+ border:1px solid #34496e;
+ border-radius:8px;
+ color:white;
 }
 
-/* SECTION */
-
-section {
-    padding: 80px 9%;
+.action{
+ background:#078ac3;
+ color:white;
+ padding:12px 20px;
+ border:0;
+ border-radius:8px;
+ cursor:pointer;
+ margin-top:10px;
 }
 
-.section-title {
-    text-align: center;
-    margin-bottom: 45px;
-}
-
-.section-title h2 {
-    color: #142b48;
-    font-size: 34px;
-}
-
-.line {
-    width: 70px;
-    height: 4px;
-    background: #20c6b0;
-    margin: 12px auto;
-    border-radius: 10px;
-}
-
-/* ABOUT */
-
-.about-box {
-    background: white;
-    padding: 40px;
-    border-radius: 16px;
-    box-shadow: 0 8px 30px #142b4810;
-    transition: .3s;
-}
-
-.about-box:hover {
-    transform: translateY(-5px);
-}
-
-.about-box p {
-    color: #586a7e;
-    font-size: 17px;
-}
-
-.details {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
-    margin-top: 30px;
-}
-
-.detail {
-    background: #f0f6fa;
-    padding: 17px;
-    border-radius: 8px;
-    border-left: 4px solid #20c6b0;
-}
-
-.detail strong {
-    color: #142b48;
-}
-
-/* EDUCATION */
-
-.education {
-    background: #eaf0f6;
-}
-
-.education-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 25px;
-}
-
-.edu-card {
-    background: white;
-    padding: 30px;
-    border-radius: 14px;
-    border-bottom: 5px solid #20c6b0;
-    box-shadow: 0 8px 25px #142b4810;
-    transition: .3s;
-}
-
-.edu-card:hover {
-    transform: translateY(-8px);
-}
-
-.edu-card h3 {
-    color: #142b48;
-    margin-bottom: 12px;
-}
-
-.year {
-    display: inline-block;
-    background: #dff8f3;
-    color: #087f72;
-    padding: 5px 14px;
-    border-radius: 20px;
-    font-weight: bold;
-    margin-bottom: 12px;
-}
-
-/* EXPERIENCE */
-
-.experience-card {
-    background: white;
-    padding: 35px;
-    border-radius: 14px;
-    border-left: 6px solid #20c6b0;
-    box-shadow: 0 8px 25px #142b4810;
-    transition: .3s;
-}
-
-.experience-card:hover {
-    transform: translateY(-5px);
-}
-
-.experience-card h3 {
-    color: #142b48;
-    font-size: 22px;
-}
-
-/* QUALITIES */
-
-.qualities {
-    background: #eaf0f6;
-}
-
-.quality-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-}
-
-.quality {
-    background: white;
-    padding: 25px 15px;
-    text-align: center;
-    border-radius: 12px;
-    box-shadow: 0 5px 20px #142b4810;
-    transition: .3s;
-}
-
-.quality:hover {
-    transform: translateY(-6px);
-    background: #e5faf5;
-}
-
-.quality h3 {
-    color: #087f83;
-    font-size: 18px;
-}
-
-/* LANGUAGES */
-
-.languages {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 20px;
-}
-
-.language {
-    background: #142b48;
-    color: white;
-    padding: 15px 40px;
-    border-radius: 8px;
-    transition: .3s;
-}
-
-.language:hover {
-    background: #087f83;
-    transform: translateY(-4px);
-}
-
-/* CONTACT */
-
-.contact {
-    background: linear-gradient(
-        120deg,
-        #101d32,
-        #087f83
-    );
-    color: white;
-    text-align: center;
-}
-
-.contact h2 {
-    font-size: 34px;
-}
-
-.contact p {
-    color: #d6e3ef;
-    margin: 15px 0;
-}
-
-.contact-box {
-    max-width: 500px;
-    margin: 30px auto 0;
-    padding: 25px;
-    background: #ffffff12;
-    border: 1px solid #ffffff30;
-    border-radius: 12px;
-}
-
-.contact a {
-    color: #20e0c2;
-    text-decoration: none;
-    font-weight: bold;
-}
-
-/* FOOTER */
-
-footer {
-    background: #0b1728;
-    color: #b9c7d7;
-    padding: 25px;
-    text-align: center;
-    font-size: 14px;
-}
-
-/* ANIMATION */
-
-@keyframes fadeUp {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* MOBILE RESPONSIVE */
-
-@media(max-width: 700px) {
-
-    nav {
-        flex-direction: column;
-        gap: 15px;
-        padding: 16px 10px;
-    }
-
-    nav ul {
-        gap: 14px;
-        flex-wrap: wrap;
-        justify-content: center;
-    }
-
-    nav a {
-        font-size: 12px;
-    }
-
-    .hero {
-        min-height: 480px;
-        padding: 60px 7%;
-    }
-
-    .hero h1 {
-        font-size: 39px;
-    }
-
-    .hero p {
-        font-size: 16px;
-    }
-
-    section {
-        padding: 60px 6%;
-    }
-
-    .details,
-    .education-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .quality-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .about-box {
-        padding: 23px;
-    }
-
-    .btn {
-        margin: 5px 5px 5px 0;
-    }
+footer{
+ text-align:center;
+ padding:25px;
+ color:#8493ae;
 }
 
 </style>
@@ -412,269 +121,92 @@ footer {
 
 <body>
 
-<!-- NAVIGATION -->
+<header>
+<h1>MY PROFESSIONAL PORTFOLIO</h1>
+<p>Welcome to My Creative World</p>
+</header>
 
 <nav>
-
-    <div class="logo">KAJAL.</div>
-
-    <ul>
-        <li><a href="#home">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#education">Education</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#contact">Contact</a></li>
-    </ul>
-
+<button class="active" onclick="showPage('home',this)">Home</button>
+<button onclick="showPage('about',this)">About</button>
+<button onclick="showPage('education',this)">Education</button>
+<button onclick="showPage('experience',this)">Experience</button>
+<button onclick="showPage('content',this)">Content</button>
+<button onclick="showPage('style',this)">Style</button>
+<button onclick="showPage('script',this)">Script</button>
 </nav>
 
+<div class="container">
 
-<!-- HOME -->
-
-<section class="hero" id="home">
-
-    <div class="hero-content">
-
-        <h3>WELCOME TO MY PORTFOLIO</h3>
-
-        <h1>Hello, I'm Kajal Patel.</h1>
-
-        <p>
-            A dedicated and hardworking individual
-            passionate about learning, personal growth
-            and building a successful professional career.
-        </p>
-
-        <a href="#about" class="btn">
-            Explore More
-        </a>
-
-        <a href="#contact" class="btn">
-            Contact Me
-        </a>
-
-    </div>
-
+<section id="home" class="page active">
+<h2>Welcome Home</h2>
+<p>Welcome to my professional portfolio website. Explore my profile, education, experience, creative content, styles and scripts.</p>
 </section>
 
-
-<!-- ABOUT -->
-
-<section id="about">
-
-    <div class="section-title">
-
-        <h2>About Me</h2>
-
-        <div class="line"></div>
-
-        <p>Get to know more about me</p>
-
-    </div>
-
-    <div class="about-box">
-
-        <p>
-            My name is Kajal Patel. I am a motivated
-            and hardworking individual who believes
-            in continuous learning and professional growth.
-
-            My goal is to become successful in my
-            professional life and make a positive
-            impression through my skills, hard work
-            and knowledge.
-        </p>
-
-        <div class="details">
-
-            <div class="detail">
-                <strong>Name:</strong> Kajal Patel
-            </div>
-
-            <div class="detail">
-                <strong>Nationality:</strong> Indian
-            </div>
-
-            <div class="detail">
-                <strong>Languages:</strong> Hindi, English
-            </div>
-
-            <div class="detail">
-                <strong>Qualification:</strong> Intermediate
-            </div>
-
-        </div>
-
-    </div>
-
+<section id="about" class="page">
+<h2>About Me</h2>
+<input placeholder="Enter Your Name">
+<textarea placeholder="Write About Yourself"></textarea>
+<button class="action" onclick="alert('About details saved in this session')">Save</button>
 </section>
 
-
-<!-- EDUCATION -->
-
-<section class="education" id="education">
-
-    <div class="section-title">
-
-        <h2>My Education</h2>
-
-        <div class="line"></div>
-
-        <p>My academic qualifications</p>
-
-    </div>
-
-    <div class="education-grid">
-
-        <div class="edu-card">
-
-            <span class="year">2020</span>
-
-            <h3>High School</h3>
-
-            <p>Board: U.P. Board</p>
-
-            <p>Division: First</p>
-
-        </div>
-
-        <div class="edu-card">
-
-            <span class="year">2022</span>
-
-            <h3>Intermediate</h3>
-
-            <p>Board: U.P. Board</p>
-
-            <p>Division: First</p>
-
-        </div>
-
-    </div>
-
+<section id="education" class="page">
+<h2>Education</h2>
+<input placeholder="School / College Name">
+<input placeholder="Qualification">
+<input placeholder="Passing Year">
+<button class="action" onclick="alert('Education details saved in this session')">Save</button>
 </section>
 
-
-<!-- EXPERIENCE -->
-
-<section id="experience">
-
-    <div class="section-title">
-
-        <h2>Work Experience</h2>
-
-        <div class="line"></div>
-
-        <p>My professional experience</p>
-
-    </div>
-
-    <div class="experience-card">
-
-        <h3>Hospital Experience</h3>
-
-        <p>6 Months of Working Experience</p>
-
-    </div>
-
+<section id="experience" class="page">
+<h2>Experience</h2>
+<input placeholder="Work Title">
+<input placeholder="Experience Duration">
+<textarea placeholder="Describe Your Experience"></textarea>
+<button class="action" onclick="alert('Experience details saved in this session')">Save</button>
 </section>
 
-
-<!-- PROFESSIONAL QUALITIES -->
-
-<section class="qualities">
-
-    <div class="section-title">
-
-        <h2>Professional Qualities</h2>
-
-        <div class="line"></div>
-
-    </div>
-
-    <div class="quality-grid">
-
-        <div class="quality">
-            <h3>Hard Work</h3>
-            <p>Dedicated towards professional growth.</p>
-        </div>
-
-        <div class="quality">
-            <h3>Learning</h3>
-            <p>Believing in continuous improvement.</p>
-        </div>
-
-        <div class="quality">
-            <h3>Knowledge</h3>
-            <p>Using knowledge to grow professionally.</p>
-        </div>
-
-    </div>
-
+<section id="content" class="page">
+<h2>Content</h2>
+<textarea placeholder="Write Your Content Here"></textarea>
+<button class="action" onclick="alert('Content saved in this session')">Save Content</button>
 </section>
 
-
-<!-- LANGUAGES -->
-
-<section>
-
-    <div class="section-title">
-
-        <h2>Languages</h2>
-
-        <div class="line"></div>
-
-    </div>
-
-    <div class="languages">
-
-        <div class="language">Hindi</div>
-
-        <div class="language">English</div>
-
-    </div>
-
+<section id="style" class="page">
+<h2>Creative Style</h2>
+<input placeholder="Enter Style Name">
+<textarea placeholder="Describe Your Creative Style"></textarea>
+<button class="action" onclick="alert('Style saved in this session')">Save Style</button>
 </section>
 
-
-<!-- CONTACT -->
-
-<section class="contact" id="contact">
-
-    <h2>Get In Touch</h2>
-
-    <p>
-        Thank you for visiting my personal portfolio.
-    </p>
-
-    <div class="contact-box">
-
-        <p>For professional enquiries, please use:</p>
-
-        <p>
-            <a href="mailto:your-email@example.com">
-                your-email@example.com
-            </a>
-        </p>
-
-        <p>India</p>
-
-    </div>
-
+<section id="script" class="page">
+<h2>Script Writing</h2>
+<textarea rows="8" placeholder="Write Your Script Here"></textarea>
+<button class="action" onclick="alert('Script saved in this session')">Save Script</button>
 </section>
 
-
-<!-- FOOTER -->
+</div>
 
 <footer>
-
-    <p>
-        © 2026 Kajal Patel. All Rights Reserved.
-    </p>
-
-    <p>Personal Portfolio Website</p>
-
+© 2026 My Professional Portfolio | All Rights Reserved
 </footer>
+
+<script>
+function showPage(pageId,button){
+
+ document.querySelectorAll('.page').forEach(page=>{
+  page.classList.remove('active');
+ });
+
+ document.querySelectorAll('nav button').forEach(btn=>{
+  btn.classList.remove('active');
+ });
+
+ document.getElementById(pageId).classList.add('active');
+
+ button.classList.add('active');
+}
+</script>
 
 </body>
 </html>
