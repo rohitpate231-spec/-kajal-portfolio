@@ -1,408 +1,424 @@
+<!DOCTYPE html>  <html lang="en">  
+<head>  
+<meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width, initial-scale=1.0">  <title>Kajal Patel | Professional Portfolio</title>  <style>  
+*{  
+ margin:0;  
+ padding:0;  
+ box-sizing:border-box;  
+ font-family:'Segoe UI',Arial,sans-serif;  
+}  
+  
+html{scroll-behavior:smooth}  
+  
+body{  
+ background:#080f20;  
+ color:#fff;  
+ min-height:100vh;  
+}  
+  
+header{  
+ padding:35px 15px;  
+ text-align:center;  
+ background:linear-gradient(135deg,#101d38,#123c61);  
+ border-bottom:1px solid #294d72;  
+}  
+  
+header h1{  
+ font-size:clamp(25px,5vw,38px);  
+ color:#55d6ff;  
+ letter-spacing:1px;  
+}  
+  
+header p{  
+ margin-top:10px;  
+ color:#c4d5e8;  
+}  
+  
+nav{  
+ display:flex;  
+ justify-content:center;  
+ flex-wrap:wrap;  
+ gap:10px;  
+ padding:18px 12px;  
+ background:#0d172b;  
+ position:sticky;  
+ top:0;  
+ z-index:10;  
+ border-bottom:1px solid #263c60;  
+}  
+  
+nav button{  
+ padding:11px 17px;  
+ border-radius:8px;  
+ background:#172641;  
+ border:1px solid #344d70;  
+ color:white;  
+ cursor:pointer;  
+ font-size:14px;  
+ transition:.25s;  
+}  
+  
+nav button:hover,  
+nav button.active{  
+ background:#087db5;  
+ border-color:#55d6ff;  
+}  
+  
+.container{  
+ max-width:1050px;  
+ margin:auto;  
+ padding:25px 16px;  
+}  
+  
+.page{  
+ display:none;  
+ animation:fade .35s ease;  
+}  
+  
+.page.active{display:block}  
+  
+@keyframes fade{  
+ from{opacity:0;transform:translateY(8px)}  
+ to{opacity:1;transform:translateY(0)}  
+}  
+  
+.card{  
+ background:linear-gradient(145deg,#14223c,#101a30);  
+ border:1px solid #294363;  
+ border-radius:16px;  
+ padding:28px;  
+ margin-bottom:20px;  
+ box-shadow:0 12px 30px #0003;  
+}  
+  
+h2{  
+ color:#55d6ff;  
+ font-size:26px;  
+ margin-bottom:20px;  
+}  
+  
+h3{  
+ color:#75dfff;  
+ margin-bottom:10px;  
+}  
+  
+p{  
+ color:#c7d3e5;  
+ line-height:1.8;  
+}  
+  
+.hero{  
+ text-align:center;  
+ padding:55px 25px;  
+}  
+  
+.hero h2{  
+ font-size:clamp(28px,5vw,43px);  
+}  
+  
+.hero .name{  
+ color:#55d6ff;  
+}  
+  
+.hero p{  
+ max-width:650px;  
+ margin:15px auto;  
+}  
+  
+.tag{  
+ display:inline-block;  
+ padding:8px 14px;  
+ background:#183653;  
+ color:#8ee5ff;  
+ border-radius:20px;  
+ margin:5px;  
+ font-size:13px;  
+}  
+  
+.grid{  
+ display:grid;  
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));  
+ gap:16px;  
+}  
+  
+.info{  
+ background:#0d192e;  
+ border:1px solid #294363;  
+ padding:18px;  
+ border-radius:12px;  
+}  
+  
+.info strong{  
+ display:block;  
+ color:#55d6ff;  
+ margin-bottom:8px;  
+}  
+  
+.info span{  
+ color:#d4deeb;  
+}  
+  
+ul{  
+ padding-left:20px;  
+ color:#c7d3e5;  
+ line-height:2;  
+}  
+  
+.action{  
+ display:inline-block;  
+ border:0;  
+ background:#087db5;  
+ color:white;  
+ padding:12px 22px;  
+ border-radius:8px;  
+ margin-top:18px;  
+ cursor:pointer;  
+ font-size:15px;  
+}  
+  
+.action:hover{background:#0a9edb}  
+  
+.timeline{  
+ border-left:2px solid #168cc0;  
+ padding-left:20px;  
+ margin:15px 0;  
+}  
+  
+.timeline-item{  
+ margin-bottom:24px;  
+ position:relative;  
+}  
+  
+.timeline-item:before{  
+ content:"";  
+ width:10px;  
+ height:10px;  
+ border-radius:50%;  
+ background:#55d6ff;  
+ position:absolute;  
+ left:-26px;  
+ top:6px;  
+}  
+  
+.resume-paper{  
+ background:#f5f7fb;  
+ color:#182238;  
+ padding:30px;  
+ border-radius:10px;  
+}  
+  
+.resume-paper h2,  
+.resume-paper h3{  
+ color:#135d88;  
+}  
+  
+.resume-paper p,  
+.resume-paper li{  
+ color:#273449;  
+}  
+  
+.resume-paper .line{  
+ border-bottom:2px solid #168cc0;  
+ margin:15px 0;  
+}  
+  
+footer{  
+ text-align:center;  
+ padding:25px;  
+ color:#91a3bd;  
+ background:#0c1628;  
+ border-top:1px solid #253c5b;  
+}  
+  
+@media(max-width:600px){  
+ nav{gap:7px}  
+ nav button{padding:9px 12px;font-size:12px}  
+ .card{padding:20px}  
+ .resume-paper{padding:18px}  
+}  
+  
+@media print{  
+ body{background:white;color:black}  
+ header,nav,footer,.no-print{display:none!important}  
+ .page{display:none!important}  
+ #resume{display:block!important}  
+ .container{padding:0;margin:0;max-width:100%}  
+ .card{display:none}  
+ .resume-paper{  
+  display:block;  
+  box-shadow:none;  
+  border:0;  
+  border-radius:0;  
+  padding:20px;  
+ }  
+}  
+</style>  </head>  <body>  <header>  
+<h1>KAJAL PATEL</h1>  
+<p>Professional Portfolio | Personal Profile</p>  
+</header>  <nav>  
+<button class="active" onclick="showPage('home',this)">Home</button>  
+<button onclick="showPage('about',this)">About</button>  
+<button onclick="showPage('education',this)">Education</button>  
+<button onclick="showPage('experience',this)">Experience</button>  
+<button onclick="showPage('content',this)">Content</button>  
+<button onclick="showPage('style',this)">Style</button>  
+<button onclick="showPage('script',this)">Script</button>  
+<button onclick="showPage('resume',this)">Resume</button>  
+<button onclick="showPage('contact',this)">Contact</button>  
+</nav>  <main class="container">  <!-- HOME -->  <section id="home" class="page active">  <div class="card hero">  <span class="tag">Welcome to My Portfolio</span>
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Kajal Patel | Professional Portfolio</title>
-
-<link rel="stylesheet" href="style.css">
-</head>
-
-<body>
-
-<header>
-<h1>KAJAL PATEL</h1>
-<p>Professional Portfolio | Personal Profile</p>
-</header>
-
-<nav>
-<button class="active" onclick="showPage('home',this)">Home</button>
-<button onclick="showPage('about',this)">About</button>
-<button onclick="showPage('education',this)">Education</button>
-<button onclick="showPage('experience',this)">Experience</button>
-<button onclick="showPage('content',this)">Content</button>
-<button onclick="showPage('style',this)">Style</button>
-<button onclick="showPage('script',this)">Script</button>
-<button onclick="showPage('resume',this)">Resume</button>
-<button onclick="showPage('contact',this)">Contact</button>
-</nav>
-
-<main class="container">
-
-<!-- HOME -->
-
-<section id="home" class="page active">
-
-<div class="card hero">
-
-<span class="tag">Welcome to My Portfolio</span>
-
-<h2>Hello, I'm <span class="name">Kajal Patel</span></h2>
-
-<p>
-Welcome to my professional portfolio.
-This website presents my educational background,
-professional experience and personal profile.
-</p>
-
-<button class="action"
+<h2>Hello, I'm <span class="name">Kajal Patel</span></h2>  <p>  
+Welcome to my professional portfolio.  
+This website presents my educational background,  
+professional experience and personal profile.  
+</p>  <button class="action"  
 onclick="showPage('about',document.querySelectorAll('nav button')[1])">
 Explore My Profile
 </button>
 
-</div>
-
-<div class="grid">
-
-<div class="info">
-<strong>Education</strong>
-<span>High School & Intermediate</span>
-</div>
-
-<div class="info">
-<strong>Experience</strong>
-<span>6 Months Hospital Experience</span>
-</div>
-
-<div class="info">
-<strong>Languages</strong>
-<span>Hindi and English</span>
-</div>
-
-</div>
-
-</section>
-
-<!-- ABOUT -->
-
-<section id="about" class="page">
-
-<div class="card">
-
-<h2>About Me</h2>
-
-<p>
-My name is Kajal Patel. I am an Indian individual
-who believes in hard work, dedication and continuous
-personal and professional development.
-</p>
-
-<p>
-My aim is to develop my knowledge and abilities
-and contribute positively through sincerity,
-responsibility and commitment.
-</p>
-
-</div>
-
-<div class="card">
-
-<h2>Personal Details</h2>
-
-<div class="grid">
-
-<div class="info">
-<strong>Full Name</strong>
-<span>Kajal Patel</span>
-</div>
-
-<div class="info">
-<strong>Nationality</strong>
-<span>Indian</span>
-</div>
-
-<div class="info">
-<strong>Languages</strong>
-<span>Hindi, English</span>
-</div>
-
-<div class="info">
-<strong>Father's Name</strong>
-<span>Mr. Krishna Kumar Patel</span>
-</div>
-
-<div class="info">
-<strong>Mother's Name</strong>
-<span>Mrs. Sanju Devi</span>
-</div>
-
-</div>
-</div>
-
-<div class="card">
-
-<h2>Career Objective</h2>
-
-<p>
-To be successful in professional life and leave
-an impression upon others through my skills,
-hard work and knowledge.
-</p>
-
-</div>
-
-</section>
-
-<!-- EDUCATION -->
-
-<section id="education" class="page">
-
-<div class="card">
-
-<h2>Educational Qualification</h2>
-
-<div class="timeline">
-
-<div class="timeline-item">
-<h3>High School</h3>
-<p>Board: U.P. Board</p>
-<p>Passing Year: 2020</p>
-<p>Division: First Division</p>
-</div>
-
-<div class="timeline-item">
-<h3>Intermediate</h3>
-<p>Board: U.P. Board</p>
-<p>Passing Year: 2022</p>
-<p>Division: First Division</p>
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-<!-- EXPERIENCE -->
-
-<section id="experience" class="page">
-
-<div class="card">
-
-<h2>Professional Experience</h2>
-
-<div class="timeline">
-
-<div class="timeline-item">
-
-<h3>Hospital Experience</h3>
-
-<span class="tag">6 Months</span>
-
-<p>
-I have six months of hospital experience.
-This experience helped me become familiar
-with a professional working environment
-and understand the importance of
-responsibility and dedication.
-</p>
-
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-<!-- CONTENT -->
-
-<section id="content" class="page">
-
-<div class="card">
-
-<h2>My Profile Highlights</h2>
-
-<p>
-A brief overview of my educational background
-and professional journey.
-</p>
-
-<div class="grid" style="margin-top:20px">
-
-<div class="info">
-<strong>Qualification</strong>
-<span>High School and Intermediate</span>
-</div>
-
-<div class="info">
-<strong>Experience</strong>
-<span>Hospital – 6 Months</span>
-</div>
-
-<div class="info">
-<strong>Communication</strong>
-<span>Hindi and English</span>
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-<!-- STYLE -->
-
-<section id="style" class="page">
-
-<div class="card">
-
-<h2>Professional Profile</h2>
-
-<p>
-My professional approach is based on
-discipline, responsibility, learning
-and continuous improvement.
-</p>
-
-<h3 style="margin-top:20px">Personal Qualities</h3>
-
-<ul>
-<li>Hardworking</li>
-<li>Dedicated</li>
-<li>Responsible</li>
-<li>Willingness to learn</li>
-<li>Positive attitude</li>
-</ul>
-
-</div>
-
-</section>
-
-<!-- SCRIPT -->
-
-<section id="script" class="page">
-
-<div class="card">
-
-<h2>Website Features</h2>
-
-<p>
-This portfolio website has been designed
-with a simple and interactive navigation system.
-</p>
-
-<ul style="margin-top:15px">
-<li>Separate sections for profile information</li>
-<li>Responsive mobile-friendly design</li>
-<li>Interactive navigation buttons</li>
-<li>Resume viewing and printing option</li>
-<li>Read-only public information</li>
-</ul>
-
-</div>
-
-</section>
-
-<!-- RESUME -->
-
-<section id="resume" class="page">
-
-<div class="card no-print">
-
-<h2>My Resume</h2>
-
-<p>
-View the professional resume below.
-You can also use the print option to
-save it as a PDF.
-</p>
-
-<button class="action" onclick="window.print()">
-Print / Save Resume as PDF
-</button>
-
-</div>
-
-<div class="resume-paper">
-
-<h2>KAJAL PATEL</h2>
-
-<p>Professional Resume</p>
-
-<div class="line"></div>
-
-<h3>Career Objective</h3>
-
-<p>
-To be successful in professional life and leave
-an impression upon others through my skills,
-hard work and knowledge.
-</p>
-
-<div class="line"></div>
-
-<h3>Educational Qualification</h3>
-
-<ul>
-<li>High School – U.P. Board – 2020 – First Division</li>
-<li>Intermediate – U.P. Board – 2022 – First Division</li>
-</ul>
-
-<div class="line"></div>
-
-<h3>Experience</h3>
-
-<p>Hospital Experience – 6 Months</p>
-
-<div class="line"></div>
-
-<h3>Personal Details</h3>
-
-<ul>
-<li>Name: Kajal Patel</li>
-<li>Father's Name: Mr. Krishna Kumar Patel</li>
-<li>Mother's Name: Mrs. Sanju Devi</li>
-<li>Nationality: Indian</li>
-<li>Languages: Hindi and English</li>
-</ul>
-
-<div class="line"></div>
-
-<h3>Declaration</h3>
-
-<p>
-I hereby declare that the information
-provided above is true and correct
-to the best of my knowledge.
-</p>
-
-</div>
-
-</section>
-
-<!-- CONTACT -->
-
-<section id="contact" class="page">
-
-<div class="card">
-
-<h2>Contact Information</h2>
-
-<p>
-Thank you for visiting my professional portfolio.
-</p>
-
-<p style="margin-top:15px">
-For professional communication,
-please use the contact details provided
-directly by the profile owner.
-</p>
-
-</div>
-
-</section>
-
-</main>
-
-<footer>
-<p>© 2026 Kajal Patel | Professional Portfolio</p>
-<p>Designed with care</p>
-</footer>
-
-<script src="script.js"></script>
-
-</body>
+</div>  <div class="grid">  <div class="info">  
+<strong>Education</strong>  
+<span>High School & Intermediate</span>  
+</div>  <div class="info">  
+<strong>Experience</strong>  
+<span>6 Months Hospital Experience</span>  
+</div>  <div class="info">  
+<strong>Languages</strong>  
+<span>Hindi and English</span>  
+</div>  </div>  </section>  <!-- ABOUT -->  <section id="about" class="page">  <div class="card">  <h2>About Me</h2>  <p>  
+My name is Kajal Patel. I am an Indian individual  
+who believes in hard work, dedication and continuous  
+personal and professional development.  
+</p>  <p>  
+My aim is to develop my knowledge and abilities  
+and contribute positively through sincerity,  
+responsibility and commitment.  
+</p>  </div>  <div class="card">  <h2>Personal Details</h2>  <div class="grid">  <div class="info">  
+<strong>Full Name</strong>  
+<span>Kajal Patel</span>  
+</div>  <div class="info">  
+<strong>Nationality</strong>  
+<span>Indian</span>  
+</div>  <div class="info">  
+<strong>Languages</strong>  
+<span>Hindi, English</span>  
+</div>  <div class="info">  
+<strong>Father's Name</strong>  
+<span>Mr. Krishna Kumar Patel</span>  
+</div>  <div class="info">  
+<strong>Mother's Name</strong>  
+<span>Mrs. Sanju Devi</span>  
+</div>  </div>  
+</div>  <div class="card">  <h2>Career Objective</h2>  <p>  
+To be successful in professional life and leave  
+an impression upon others through my skills,  
+hard work and knowledge.  
+</p>  </div>  </section>  <!-- EDUCATION -->  <section id="education" class="page">  <div class="card">  <h2>Educational Qualification</h2>  <div class="timeline">  <div class="timeline-item">  
+<h3>High School</h3>  
+<p>Board: U.P. Board</p>  
+<p>Passing Year: 2020</p>  
+<p>Division: First Division</p>  
+</div>  <div class="timeline-item">  
+<h3>Intermediate</h3>  
+<p>Board: U.P. Board</p>  
+<p>Passing Year: 2022</p>  
+<p>Division: First Division</p>  
+</div>  </div>  </div>  </section>  <!-- EXPERIENCE -->  <section id="experience" class="page">  <div class="card">  <h2>Professional Experience</h2>  <div class="timeline">  <div class="timeline-item">  <h3>Hospital Experience</h3>  <span class="tag">6 Months</span>
+
+<p>  
+I have six months of hospital experience.  
+This experience helped me become familiar  
+with a professional working environment  
+and understand the importance of  
+responsibility and dedication.  
+</p>  </div>  </div>  </div>  </section>  <!-- CONTENT -->  <section id="content" class="page">  <div class="card">  <h2>My Profile Highlights</h2>  <p>  
+A brief overview of my educational background  
+and professional journey.  
+</p>  <div class="grid" style="margin-top:20px">  <div class="info">  
+<strong>Qualification</strong>  
+<span>High School and Intermediate</span>  
+</div>  <div class="info">  
+<strong>Experience</strong>  
+<span>Hospital – 6 Months</span>  
+</div>  <div class="info">  
+<strong>Communication</strong>  
+<span>Hindi and English</span>  
+</div>  </div>  </div>  </section>  <!-- STYLE -->  <section id="style" class="page">  <div class="card">  <h2>Professional Profile</h2>  <p>  
+My professional approach is based on  
+discipline, responsibility, learning  
+and continuous improvement.  
+</p>  <h3 style="margin-top:20px">Personal Qualities</h3>  <ul>  
+<li>Hardworking</li>  
+<li>Dedicated</li>  
+<li>Responsible</li>  
+<li>Willingness to learn</li>  
+<li>Positive attitude</li>  
+</ul>  </div>  </section>  <!-- SCRIPT -->  <section id="script" class="page">  <div class="card">  <h2>Website Features</h2>  <p>  
+This portfolio website has been designed  
+with a simple and interactive navigation system.  
+</p>  <ul style="margin-top:15px">  
+<li>Separate sections for profile information</li>  
+<li>Responsive mobile-friendly design</li>  
+<li>Interactive navigation buttons</li>  
+<li>Resume viewing and printing option</li>  
+<li>Read-only public information</li>  
+</ul>  </div>  </section>  <!-- RESUME -->  <section id="resume" class="page">  <div class="card no-print">  <h2>My Resume</h2>  <p>  
+View the professional resume below.  
+You can also use the print option to  
+save it as a PDF.  
+</p>  <button class="action" onclick="window.print()">  
+Print / Save Resume as PDF  
+</button>  </div>  <div class="resume-paper">  <h2>KAJAL PATEL</h2>  <p>Professional Resume</p>  <div class="line"></div>  <h3>Career Objective</h3>  <p>  
+To be successful in professional life and leave  
+an impression upon others through my skills,  
+hard work and knowledge.  
+</p>  <div class="line"></div>  <h3>Educational Qualification</h3>  <ul>  
+<li>High School – U.P. Board – 2020 – First Division</li>  
+<li>Intermediate – U.P. Board – 2022 – First Division</li>  
+</ul>  <div class="line"></div>  <h3>Experience</h3>  <p>Hospital Experience – 6 Months</p>  <div class="line"></div>  <h3>Personal Details</h3>  <ul>  
+<li>Name: Kajal Patel</li>  
+<li>Father's Name: Mr. Krishna Kumar Patel</li>  
+<li>Mother's Name: Mrs. Sanju Devi</li>  
+<li>Nationality: Indian</li>  
+<li>Languages: Hindi and English</li>  
+</ul>  <div class="line"></div>  <h3>Declaration</h3>  <p>  
+I hereby declare that the information  
+provided above is true and correct  
+to the best of my knowledge.  
+</p>  </div>  </section>  <!-- CONTACT -->  <section id="contact" class="page">  <div class="card">  <h2>Contact Information</h2>  <p>  
+Thank you for visiting my professional portfolio.  
+</p>  <p style="margin-top:15px">  
+For professional communication,  
+please use the contact details provided  
+directly by the profile owner.  
+</p>  </div>  </section>  </main>  <footer>  
+<p>© 2026 Kajal Patel | Professional Portfolio</p>  
+<p>Designed with care</p>  
+</footer>  <script>  
+  
+function showPage(pageId,button){  
+  
+document.querySelectorAll('.page').forEach(function(page){  
+page.classList.remove('active');  
+});  
+  
+document.querySelectorAll('nav button').forEach(function(btn){  
+btn.classList.remove('active');  
+});  
+  
+document.getElementById(pageId).classList.add('active');  
+  
+if(button){  
+button.classList.add('active');  
+}  
+  
+window.scrollTo({  
+top:0,  
+behavior:'smooth'  
+});  
+  
+}  
+  
+</script>  </body>  
 </html>
